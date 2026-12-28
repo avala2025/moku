@@ -9,7 +9,7 @@ const MON = ["იანვარი", "თებერვალი", "მარ�
 const day = d => { const x = new Date(d + "T12:00:00"); return isNaN(x) ? d : `${WD[x.getDay()]}, ${x.getDate()} ${MON[x.getMonth()]}`; };
 const ST = { new: "კურიერი არ არის დანიშნული", assigned: "კურიერი დანიშნულია", picked: "კურიერმა აიღო", problem: "ვერ ჩაბარდა", delivered: "ჩაბარებული", returned: "დაბრუნდა", cancelled: "გაუქმდა" };
 const ROLE = { admin: "ადმინი", sales: "გაყიდვები", courier: "კურიერი" };
-const ZONE = { tbilisi: ["თბილისი", 0], region: ["რეგიონი", 10], pickup: ["თვითგატანა", 0] };
+const ZONE = { tbilisi: ["თბილისი", 5], region: ["რეგიონი", 10], pickup: ["თვითგატანა", 0] };
 const KIND = { order_created: "მყიდველს: შეკვეთა გაფორმდა", courier_assigned: "კურიერს: წასაღები შეკვეთა", picked: "მყიდველს: კურიერმა აიღო",
   pw_reset: "თანამშრომელს: პაროლის აღდგენის ბმული", pw_changed: "თანამშრომელს: პაროლი შეიცვალა", email_changed: "თანამშრომელს: მეილი შეიცვალა", welcome: "თანამშრომელს: ახალი ანგარიში" };
 const MST = { sent: "გაიგზავნა", failed: "ვერ გაიგზავნა", skipped: "გამოტოვებულია", sending: "იგზავნება" };
@@ -80,7 +80,7 @@ async function act(path, data, okMsg) {
   try { const j = await api(path, data || {}); if (j.out) { S = null; draw(); return true; } if (j.me) S = j; say(okMsg || "", true); force = true; draw(); return true; }
   catch (e) { say(e.message); return false; } finally { busy = false; }
 }
-const blank = () => { const p = S.products.find(p => p.left > 0) || S.products[0]; return { customer: "", phone: "", email: "", address: "", zone: "tbilisi", fee: 0, note: "", delivery_date: S.tomorrow, courier_id: S.couriers[0]?.id || "", items: [{ product_id: p?.id || "", qty: 1, price: p?.price || 0 }] }; };
+const blank = () => { const p = S.products.find(p => p.left > 0) || S.products[0]; return { customer: "", phone: "", email: "", address: "", zone: "tbilisi", fee: 5, note: "", delivery_date: S.tomorrow, courier_id: S.couriers[0]?.id || "", items: [{ product_id: p?.id || "", qty: 1, price: p?.price || 0 }] }; };
 
 function draw() {
   const a = document.activeElement;
